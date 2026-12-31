@@ -3,8 +3,10 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 [![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25831446.svg)](https://doi.org/10.5281/zenodo.25831446)
 [![Supplementary Videos DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25831731.svg)](https://doi.org/10.5281/zenodo.25831731)
-[![Zenodo views](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F25831731&query=%24.stats.unique_views&label=Zenodo%20views&color=blue)](https://zenodo.org/records/25831731)
-[![Zenodo downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F25831731&query=%24.stats.unique_downloads&label=Zenodo%20downloads&color=green)](https://zenodo.org/records/25831731)
+[![Paper views](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F25831446&query=%24.stats.unique_views&label=Paper%20views&color=blue)](https://zenodo.org/records/25831446)
+[![Paper downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F25831446&query=%24.stats.unique_downloads&label=Paper%20downloads&color=green)](https://zenodo.org/records/25831446)
+[![Video views](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F25831731&query=%24.stats.unique_views&label=Video%20views&color=blue)](https://zenodo.org/records/25831731)
+[![Video downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F25831731&query=%24.stats.unique_downloads&label=Video%20downloads&color=green)](https://zenodo.org/records/25831731)
 
 This repository contains the MATLAB code developed for the academic project *Optimization of Transfers Between Non-Coplanar Geocentric Orbits Using Bi-Elliptic Bitangent Maneuvers and Lambert's Problem*, carried out at Politecnico di Milano.
 
