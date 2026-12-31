@@ -1,13 +1,14 @@
 # Optimization of Transfers Between Non-Coplanar Geocentric Orbits Using Bi-Elliptic Bitangent Maneuvers and Lambert's Problem
 
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)
 [![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22928190.svg)](https://doi.org/10.5281/zenodo.22928190)
 [![Supplementary Videos DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22927742.svg)](https://doi.org/10.5281/zenodo.22927742)
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)
 [![Zenodo views](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F22927742&query=%24.stats.unique_views&label=Zenodo%20views&color=blue)](https://zenodo.org/records/22927742)
 [![Zenodo downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F22927742&query=%24.stats.unique_downloads&label=Zenodo%20downloads&color=green)](https://zenodo.org/records/22927742)
 
 This repository contains the MATLAB codes developed for the academic project *Optimization of Transfers Between Non-Coplanar Geocentric Orbits Using Bi-Elliptic Bitangent Maneuvers and Lambert's Problem*, carried out at Politecnico di Milano.
 
+### Project scope 
 The project investigates impulsive orbital transfers between two assigned positions located on distinct, non-coplanar geocentric elliptical orbits. The initial and final Cartesian state vectors are converted into classical orbital elements to characterize the geometry, size, shape, energy, and spatial orientation of the two orbits.
 
 Three transfer strategies are analyzed and compared:
@@ -30,7 +31,7 @@ The analysis is based on the following assumptions:
 
 The results therefore provide a preliminary theoretical comparison and do not constitute a complete operational mission design.
 
-## Main results
+### Main results
 
 | Transfer strategy | Total delta-v (km/s) | Total elapsed time (s) |
 |---|---:|---:|
@@ -61,13 +62,7 @@ The MATLAB implementation is divided into two main folders:
 
 Each folder contains a dedicated `README.md` identifying its main scripts and supporting functions.
 
-## Software requirements
-
-- MATLAB
-
-Any additional toolbox requirements should be stated in the header of the relevant script, where applicable.
-
-## Usage
+### Usage
 
 Download or clone the repository and preserve the two-folder structure. In MATLAB, open the folder associated with the desired analysis or add it to the MATLAB path:
 
@@ -78,11 +73,11 @@ Run one of the main scripts indicated in the corresponding folder README. Suppor
 
 Before modifying an input case, verify that the units are consistent with those adopted in the paper: distances are expressed in kilometers, velocities in kilometers per second, angles in radians unless otherwise stated, and times in seconds.
 
-## Supplementary animations
+## Software requirements
 
-The MP4 animations illustrating the orbital-transfer strategies are archived separately on Zenodo:
+- MATLAB
 
-**DOI:** [10.5281/zenodo.22927742](https://doi.org/10.5281/zenodo.22928190)
+Any additional toolbox requirements should be stated in the header of the relevant script, where applicable.
 
 ## Citation
 
@@ -91,6 +86,12 @@ If you use the codes or results contained in this repository, please cite the as
 > M. Vrapi, A. Perego, and A. Riva, "Optimization of Transfers Between Non-Coplanar Geocentric Orbits Using Bi-Elliptic Bitangent Maneuvers and Lambert's Problem," Zenodo, 2026. DOI: PAPER_DOI.
 
 Replace `PAPER_DOI` with the DOI assigned to the paper after its publication on Zenodo.
+
+### Supplementary animations
+
+The MP4 animations illustrating the orbital-transfer strategies are archived separately on Zenodo:
+
+**DOI:** [10.5281/zenodo.22927742](https://doi.org/10.5281/zenodo.22928190)
 
 ## License
 
