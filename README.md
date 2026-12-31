@@ -60,20 +60,22 @@ Case 3 waits 3,038.610 s before departure and meets the target at its first retu
 
 ```text
 .
-|-- v2/
-|   |-- run_comparison.m       Reproduce the comparison and run the checks
-|   |-- classical_transfers.m  Sequential and bi-elliptic strategies
-|   |-- optimize_lambert.m     Four Lambert cases and the local alternative
-|   |-- assemble_cases.m       Common timeline and impulse accounting
-|   |-- render_media.m         Figures and MP4 animations
-|   `-- reference/             Summary and event data
-|-- general_transfer/          Original first and second strategies
-`-- chase_maneuver/            Original Lambert implementation
+|-- LICENSE
+|-- README.md
+|-- media/
+|   `-- badges/                Repository badges
+`-- v2/
+    |-- README.md              Reproduction guide and numerical conventions
+    |-- run_comparison.m       Reproduce the comparison and run the checks
+    |-- classical_transfers.m  Sequential and bi-elliptic strategies
+    |-- optimize_lambert.m     Four Lambert cases and the local alternative
+    |-- assemble_cases.m       Common timeline and impulse accounting
+    |-- render_media.m         Figures and MP4 animations
+    `-- reference/             Summary and event data
 ```
 
-- [`v2`](v2/README.md) contains the reproduction guide, numerical checks and output definitions for Version 2.
-- [`general_transfer`](general_transfer/) contains the original orbital conversions, transfer calculations and plotting tools.
-- [`chase_maneuver`](chase_maneuver/) contains the original Lambert solver, Kepler propagation and chase scripts. The original cases use different timing and phasing assumptions.
+- [`v2`](v2/README.md) contains the self-contained MATLAB implementation, reproduction guide, numerical checks and reference outputs for Version 2.
+- [Version 1 source code](https://github.com/chasemaneuver/orbitaltransfer/tree/main) is preserved on the `main` branch, with its original algorithms and different timing and phasing assumptions.
 
 ### Usage
 
@@ -85,7 +87,7 @@ cd v2
 render_media(cases,sweep,sweepDV,'media')
 ```
 
-Choose new output directories for each run. Omit the last command to run only the numerical analysis. From `v2`, use `run_comparison()` to compute the results in memory. Keep the original folders off the MATLAB path when running Version 2.
+Choose new output directories for each run. Omit the last command to run only the numerical analysis. From `v2`, use `run_comparison()` to compute the results in memory.
 
 Compare the generated files with the [reference summary](v2/reference/comparison.csv) and [event states](v2/reference/events.csv). Distances are in kilometers, velocities in kilometers per second, times in seconds and angles in radians unless otherwise stated.
 
