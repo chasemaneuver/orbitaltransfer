@@ -1,6 +1,6 @@
 # Reproduction guide · Version 2
 
-All routines required for Version 2 are contained in this folder. Use this folder as the MATLAB working directory. The original implementation is maintained on the [Version 1 branch](https://github.com/chasemaneuver/orbitaltransfer/tree/main) and is not required for reproduction. No interactive maneuver choices or hand-transcribed orbital elements are needed.
+All routines required for Version 2 are contained in this folder. Use this folder as the MATLAB working directory. The original implementation is maintained on the [Version 1 branch](https://github.com/chasemaneuver/orbitaltransfer/tree/V1) and is not required for reproduction. No interactive maneuver choices or hand-transcribed orbital elements are needed.
 
 ## One run
 
