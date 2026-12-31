@@ -7,6 +7,7 @@
 [![Paper downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F25831446&query=%24.stats.unique_downloads&label=Paper%20downloads&color=green)](https://zenodo.org/records/25831446)
 [![Video views](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F25831731&query=%24.stats.unique_views&label=Video%20views&color=blue)](https://zenodo.org/records/25831731)
 [![Video downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F25831731&query=%24.stats.unique_downloads&label=Video%20downloads&color=green)](https://zenodo.org/records/25831731)
+[![ORCID: 0009-0007-3304-8042](media/badges/orcid.svg)](https://orcid.org/0009-0007-3304-8042)
 
 This repository contains the MATLAB code developed for the academic project *Optimization of Transfers Between Non-Coplanar Geocentric Orbits Using Bi-Elliptic Bitangent Maneuvers and Lambert's Problem*, carried out at Politecnico di Milano.
 
