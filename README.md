@@ -24,6 +24,10 @@ The study examines three transfer strategies.
 
 The MATLAB routines convert between Cartesian states and orbital elements, propagate the trajectories, compute the impulses and generate the figures and animations. Independent numerical checks verify the velocity changes, the rendezvous conditions and the final state.
 
+### Project context
+
+This academic aerospace engineering project is independent of official Politecnico di Milano publications. The code is shared for documentation, reproducibility and portfolio purposes.
+
 ## Numerical model
 
 - Earth-centered Keplerian two-body motion with instantaneous impulses
@@ -120,7 +124,3 @@ The source code is distributed under the [MIT License](LICENSE). The [paper](htt
 - Alessia Riva
 
 Politecnico di Milano, Department of Aerospace Science and Technology (DAER).
-
-## Project context
-
-This academic aerospace engineering project is independent of official Politecnico di Milano publications. The code is shared for documentation, reproducibility and portfolio purposes.
