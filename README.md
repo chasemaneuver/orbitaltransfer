@@ -75,7 +75,7 @@ Case 3 waits 3,038.610 s before departure and meets the target at its first retu
 ```
 
 - [`v2`](v2/README.md) contains the self-contained MATLAB implementation, reproduction guide, numerical checks and reference outputs for Version 2.
-- [Version 1 source code](https://github.com/chasemaneuver/orbitaltransfer/tree/main) is preserved on the `main` branch, with its original algorithms and different timing and phasing assumptions.
+- [Version 1 source code](https://github.com/chasemaneuver/orbitaltransfer/tree/V1) is preserved on the `V1` branch, with its original algorithms and different timing and phasing assumptions.
 
 ### Usage
 
