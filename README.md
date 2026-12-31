@@ -51,7 +51,7 @@ Case 3 waits 3,038.610 s before departure and meets the target at its first retu
 
 ## Repository structure
 
-The layout below is for [the Version 2 branch](https://github.com/chasemaneuver/orbitaltransfer/tree/v2/common-final-state). The `main` branch retains the two original MATLAB folders.
+The layout below is for [the Version 2 branch](https://github.com/chasemaneuver/orbitaltransfer/tree/v2/common-final-state). The `V1` branch retains the two original MATLAB folders.
 
 ```text
 .
@@ -72,7 +72,7 @@ The layout below is for [the Version 2 branch](https://github.com/chasemaneuver/
 
 ### Usage
 
-To reproduce the revised results, clone the Version 2 branch. If you already have a clone on `main`, use `git fetch origin` followed by `git switch v2/common-final-state`.
+To reproduce the revised results, clone the Version 2 branch. If you already have a clone on `V1`, use `git fetch origin` followed by `git switch v2/common-final-state`.
 
 ```sh
 git clone --branch v2/common-final-state https://github.com/chasemaneuver/orbitaltransfer.git
