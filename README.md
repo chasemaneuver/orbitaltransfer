@@ -1,105 +1,127 @@
 # Optimization of Transfers Between Non-Coplanar Geocentric Orbits Using Bi-Elliptic Bitangent Maneuvers and Lambert's Problem
 
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)
-[![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22928190.svg)](https://doi.org/10.5281/zenodo.22928190)
-[![Supplementary Videos DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22927742.svg)](https://doi.org/10.5281/zenodo.22927742)
-[![Zenodo views](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F22927742&query=%24.stats.unique_views&label=Zenodo%20views&color=blue)](https://zenodo.org/records/22927742)
-[![Zenodo downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F22927742&query=%24.stats.unique_downloads&label=Zenodo%20downloads&color=green)](https://zenodo.org/records/22927742)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+[![Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25831446.svg)](https://doi.org/10.5281/zenodo.25831446)
+[![Supplementary Videos DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25831731.svg)](https://doi.org/10.5281/zenodo.25831731)
+[![Zenodo views](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F25831731&query=%24.stats.unique_views&label=Zenodo%20views&color=blue)](https://zenodo.org/records/25831731)
+[![Zenodo downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fzenodo.org%2Fapi%2Frecords%2F25831731&query=%24.stats.unique_downloads&label=Zenodo%20downloads&color=green)](https://zenodo.org/records/25831731)
 
-This repository contains the MATLAB codes developed for the academic project *Optimization of Transfers Between Non-Coplanar Geocentric Orbits Using Bi-Elliptic Bitangent Maneuvers and Lambert's Problem*, carried out at Politecnico di Milano.
+This repository contains the MATLAB code developed for the academic project *Optimization of Transfers Between Non-Coplanar Geocentric Orbits Using Bi-Elliptic Bitangent Maneuvers and Lambert's Problem*, carried out at Politecnico di Milano.
 
-### Project scope 
-The project investigates impulsive orbital transfers between two assigned positions located on distinct, non-coplanar geocentric elliptical orbits. The initial and final Cartesian state vectors are converted into classical orbital elements to characterize the geometry, size, shape, energy, and spatial orientation of the two orbits.
+**[Version 2](https://github.com/chasemaneuver/orbitaltransfer/tree/v2/common-final-state)** is an individual revision by Michelle Vrapi. The [revised paper](https://doi.org/10.5281/zenodo.25831446) compares all three strategies using the same initial and final spacecraft states. The [six supplementary animations](https://doi.org/10.5281/zenodo.25831731) show the trajectories calculated for this revision.
 
-Three transfer strategies are analyzed and compared:
+### Project scope
 
-1. a first strategy combining a plane-change maneuver, an apsidal-line rotation, and a bitangent transfer;
-2. a bi-elliptic bitangent transfer in which the plane change is performed near the transfer-orbit apocenter, where the spacecraft velocity is lower;
-3. a set of two-impulse transfers obtained through Lambert's problem for different departure points, arrival points, and times of flight.
+The spacecraft starts on one geocentric elliptical orbit and must reach a prescribed position and velocity on another, non-coplanar orbit. The comparison measures the total velocity increment (Δv) and the elapsed time from the common initial epoch to arrival at that state.
 
-The numerical scripts support the orbital characterization, propagation, maneuver calculations, trajectory visualization, and comparison of the total velocity increment and elapsed time associated with each strategy. The variable names and symbols used in the scripts follow, wherever possible, the notation adopted in the paper, and the code is commented to facilitate verification and reproducibility.
+The study examines three transfer strategies.
+
+1. **Sequential transfer.** Change the orbital plane, rotate the line of apsides and perform a bitangent transfer.
+2. **Bi-elliptic bitangent transfer.** Change the plane at the transfer apocenter, where the spacecraft moves more slowly. The reference design uses a geocentric apocenter radius of 50,000 km.
+3. **Lambert transfers.** Use two impulses to rendezvous with a moving target. Four cases differ in the choice of departure time, flight time and meeting point.
+
+The MATLAB routines convert between Cartesian states and orbital elements, propagate the trajectories, compute the impulses and generate the figures and animations. Independent numerical checks verify the velocity changes, the rendezvous conditions and the final state.
 
 ## Numerical model
 
-The analysis is based on the following assumptions:
+- Earth-centered Keplerian two-body motion with instantaneous impulses
+- Gravitational parameter of 398,600 km³/s² and Earth radius of 6,378.14 km
+- Atmospheric drag, Earth oblateness, third-body effects and other perturbations neglected
+- Common initial target true anomaly of 1.939 rad in all four Lambert cases
+- Lambert search limited to the target's first return to the prescribed final state
 
-- Earth-centered Keplerian two-body motion;
-- instantaneous impulsive maneuvers;
-- absence of atmospheric drag, oblateness, third-body effects, and other orbital perturbations;
-- fixed gravitational parameter and Earth radius;
-- target phasing consistent with the departure and arrival conditions imposed in the Lambert analysis.
-
-The results therefore provide a preliminary theoretical comparison and do not constitute a complete operational mission design.
+The sequential and bi-elliptic strategies require arrival at the assigned state. Only the Lambert cases also require a rendezvous. At the second impulse, the spacecraft matches the target's position and velocity. If they meet before the assigned point, they coast together for the remaining time.
 
 ### Main results
 
-| Transfer strategy | Total delta-v (km/s) | Total elapsed time (s) |
-|---|---:|---:|
-| First strategy | 8.4912 | 22,814.3 |
-| Bi-elliptic strategy | 6.7935 | 61,455.4 |
-| Lambert transfer - Case 1 | 16.9858 | 14,159.47 |
-| Lambert transfer - Case 2 | 18.6863 | 14,159.37 |
-| Lambert transfer - Case 3 | **6.7679** | **10,616.4** |
+Both time columns measure elapsed seconds from the same initial epoch. A dash indicates that the strategy has no rendezvous constraint.
 
-Among the solutions examined, Lambert Case 3 provides the lowest calculated total velocity increment and the most favorable compromise between maneuver cost and elapsed time, subject to satisfaction of the required target-phasing condition.
+| Transfer strategy | Total Δv (km/s) | Rendezvous (s) | Arrival at assigned state (s) |
+|---|---:|---:|---:|
+| Sequential transfer | 8.491167 | — | 22,814.262 |
+| Bi-elliptic transfer | **6.793477** | — | 61,455.378 |
+| Lambert Case 1 · One target period in flight | 16.985868 | 14,159.470 | 14,159.470 |
+| Lambert Case 2 · One initial-orbit period in flight | 18.686313 | **7,589.973** | 14,159.470 |
+| Lambert Case 3 · Optimized departure, fixed meeting point | 7.487825 | 14,159.470 | 14,159.470 |
+| Lambert Case 4 · Free meeting point | **7.201546** | 8,839.302 | 14,159.470 |
+
+The bi-elliptic transfer uses the least Δv of the six designs and takes the longest. Lambert Case 4 reaches the same final state 47,295.908 s earlier at an additional cost of 0.408070 km/s. Case 2 meets the target earliest. All four Lambert cases reach the assigned state at the same time.
+
+Case 3 waits 3,038.610 s before departure and meets the target at its first return. Case 4 departs immediately and saves 0.286279 km/s relative to Case 3. The [reference results](https://github.com/chasemaneuver/orbitaltransfer/blob/5d7ccfe2bfe7ed4e18aee6cea632b7ad093a372f/v2/reference/comparison.csv) also retain a local Case 4 solution with a 480.708 s wait, rendezvous at 8,731.108 s and a cost of 7.232816 km/s. These are numerical results within the stated search interval. The search does not establish a global minimum.
 
 ## Repository structure
 
-The MATLAB implementation is divided into two main folders:
+The layout below is for [the Version 2 branch](https://github.com/chasemaneuver/orbitaltransfer/tree/v2/common-final-state). The `main` branch retains the two original MATLAB folders.
 
 ```text
 .
-|-- general_transfers/
-|   `-- First and second transfer strategies, numerical solvers,
-|       orbital conversions, time-of-flight routines, and plotting tools
-`-- chase_maneuver/
-    `-- Lambert-based chase maneuver, Kepler propagation,
-        state conversion routines, and the investigated Lambert cases
+|-- v2/
+|   |-- run_comparison.m       Reproduce the comparison and run the checks
+|   |-- classical_transfers.m  Sequential and bi-elliptic strategies
+|   |-- optimize_lambert.m     Four Lambert cases and the local alternative
+|   |-- assemble_cases.m       Common timeline and impulse accounting
+|   |-- render_media.m         Figures and MP4 animations
+|   `-- reference/             Summary and event data
+|-- general_transfer/          Original first and second strategies
+`-- chase_maneuver/            Original Lambert implementation
 ```
 
-- [`general_transfers`](general_transfers/) contains the 21 scripts and functions used to characterize the assigned orbits and implement the first strategy, the bi-elliptic bitangent strategy, its optimized configuration, and the associated numerical and graphical analyses.
-- [`chase_maneuver`](chase_maneuver/) contains the 12 scripts and functions used for the Lambert-based third strategy, including the input definition, Lambert solver, Kepler propagation, time-of-flight calculation, and Cartesian/orbital-element conversions.
-
-Each folder contains a dedicated `README.md` identifying its main scripts and supporting functions.
+- [`v2`](https://github.com/chasemaneuver/orbitaltransfer/blob/5d7ccfe2bfe7ed4e18aee6cea632b7ad093a372f/v2/README.md) contains the reproduction guide, numerical checks and output definitions for Version 2.
+- [`general_transfer`](general_transfer/) contains the original orbital conversions, transfer calculations and plotting tools.
+- [`chase_maneuver`](chase_maneuver/) contains the original Lambert solver, Kepler propagation and chase scripts. The original cases use different timing and phasing assumptions.
 
 ### Usage
 
-Download or clone the repository and preserve the two-folder structure. In MATLAB, open the folder associated with the desired analysis or add it to the MATLAB path:
+To reproduce the revised results, clone the Version 2 branch. If you already have a clone on `main`, use `git fetch origin` followed by `git switch v2/common-final-state`.
 
-- use `general_transfer` for the first and second strategies;
-- use `chase_maneuver` for the Lambert-based third strategy.
+```sh
+git clone --branch v2/common-final-state https://github.com/chasemaneuver/orbitaltransfer.git
+```
 
-Run one of the main scripts indicated in the corresponding folder README. Supporting functions must remain accessible from the same MATLAB path.
+Start MATLAB in the repository root and run the following commands to reproduce the comparison and generate the figures and videos.
 
-Before modifying an input case, verify that the units are consistent with those adopted in the paper: distances are expressed in kilometers, velocities in kilometers per second, angles in radians unless otherwise stated, and times in seconds.
+```matlab
+cd v2
+[cases,sweep,sweepDV,L] = run_comparison('results',960);
+render_media(cases,sweep,sweepDV,'media')
+```
+
+Choose new output directories for each run. Omit the last command to run only the numerical analysis. From `v2`, use `run_comparison()` to compute the results in memory. Keep the original folders off the MATLAB path when running Version 2.
+
+Compare the generated files with the [reference summary](https://github.com/chasemaneuver/orbitaltransfer/blob/5d7ccfe2bfe7ed4e18aee6cea632b7ad093a372f/v2/reference/comparison.csv) and [event states](https://github.com/chasemaneuver/orbitaltransfer/blob/5d7ccfe2bfe7ed4e18aee6cea632b7ad093a372f/v2/reference/events.csv). Distances are in kilometers, velocities in kilometers per second, times in seconds and angles in radians unless otherwise stated.
 
 ## Software requirements
 
-- MATLAB
-
-Any additional toolbox requirements should be stated in the header of the relevant script, where applicable.
+- Base MATLAB for the numerical comparison. The reference run used MATLAB R2024b Update 6 on Windows.
+- A Java Virtual Machine and MATLAB topography data for the graphics. Video export also requires the MPEG-4 profile in `VideoWriter`.
 
 ## Citation
 
-If you use the codes or results contained in this repository, please cite the associated paper:
+If you use the Version 2 code or results, please cite the [revised paper](https://doi.org/10.5281/zenodo.25831446).
 
-> M. Vrapi, A. Perego, and A. Riva, "Optimization of Transfers Between Non-Coplanar Geocentric Orbits Using Bi-Elliptic Bitangent Maneuvers and Lambert's Problem," Zenodo, 2026. DOI: PAPER_DOI.
+> M. Vrapi, *Optimization of transfers between non-coplanar geocentric orbits*, v2.0, Zenodo, 2026. [10.5281/zenodo.25831446](https://doi.org/10.5281/zenodo.25831446)
 
-Replace `PAPER_DOI` with the DOI assigned to the paper after its publication on Zenodo.
+The [original paper](https://doi.org/10.5281/zenodo.22928190) by M. Vrapi, A. Perego and A. Riva and the [original code](https://github.com/chasemaneuver/orbitaltransfer/tree/28913e5601f816a1c7333932a4a469f570745a68) document the first version of the project.
 
 ### Supplementary animations
 
-The MP4 animations illustrating the orbital-transfer strategies are archived separately on Zenodo:
+The [Version 2 video archive](https://doi.org/10.5281/zenodo.25831731) contains `sequential.mp4`, `bielliptic.mp4` and `lambert-1.mp4` through `lambert-4.mp4`. Playback is scaled separately for each transfer. Use the on-screen clock or the times in the table to compare physical durations.
 
-**DOI:** [10.5281/zenodo.22927742](https://doi.org/10.5281/zenodo.22928190)
+> M. Vrapi, *Simulation Videos of Transfers Between Non-Coplanar Orbits Using Bi-Elliptic Bitangent Maneuvers and Lambert's Problem*, v2.0, Zenodo, 2026. [10.5281/zenodo.25831731](https://doi.org/10.5281/zenodo.25831731)
 
-## License
+The [original supplementary animations](https://doi.org/10.5281/zenodo.22927742) accompany the first version of the paper.
 
-The source code in this repository is distributed under the MIT License. See the `LICENSE` file for the complete terms. The paper and supplementary animations are licensed separately under the terms specified in their respective Zenodo records.
+## [License](LICENSE)
+
+The source code is distributed under the [MIT License](LICENSE). The [paper](https://doi.org/10.5281/zenodo.25831446) and [supplementary animations](https://doi.org/10.5281/zenodo.25831731) have separate licensing terms on Zenodo.
 
 ## Authors
 
-- Michelle Vrapi ([ORCID](https://orcid.org/0009-0007-3304-8042))
+**Version 2** · Individual revision, numerical validation, code and animations by Michelle Vrapi ([ORCID](https://orcid.org/0009-0007-3304-8042)).
+
+**Original project**
+
+- Michelle Vrapi
 - Andrea Perego
 - Alessia Riva
 
@@ -107,5 +129,4 @@ Politecnico di Milano, Department of Aerospace Science and Technology (DAER).
 
 ## Project context
 
-This repository is associated with an academic aerospace engineering project and is not an official publication of Politecnico di Milano. The codes are shared for documentation, reproducibility, and portfolio purposes.
-
+This academic aerospace engineering project is independent of official Politecnico di Milano publications. The code is shared for documentation, reproducibility and portfolio purposes.
