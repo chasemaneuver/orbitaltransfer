@@ -103,7 +103,7 @@ The [Version 2 video archive](https://doi.org/10.5281/zenodo.25831731) contains 
 
 The [original supplementary animations](https://doi.org/10.5281/zenodo.22927742) accompany the first version of the paper.
 
-## [License](LICENSE)
+## License
 
 The source code is distributed under the [MIT License](LICENSE). The [paper](https://doi.org/10.5281/zenodo.25831446) and [supplementary animations](https://doi.org/10.5281/zenodo.25831731) have separate licensing terms on Zenodo.
 
